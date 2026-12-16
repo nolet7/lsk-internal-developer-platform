@@ -4,7 +4,7 @@
 
 Review the [runtime source](https://github.com/nolet7/lsk-internal-developer-platform/tree/main) and [validation entry point](https://github.com/nolet7/lsk-internal-developer-platform/blob/main/.github/workflows/ci.yml).
 
-Seventeen local tests passed with SQLite. The PostgreSQL integration test was skipped locally. CI defines PostgreSQL migration and Terraform validation jobs.
+Eighteen local tests passed with SQLite. The PostgreSQL integration test was skipped locally. CI defines PostgreSQL migration and Terraform validation jobs.
 
 Capture PostgreSQL migration and restore evidence, verify approval separation against a trusted identity provider, and exercise the reviewed GitOps plan handoff end to end.
 

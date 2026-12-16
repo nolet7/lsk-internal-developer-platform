@@ -144,3 +144,16 @@ def test_ops_requires_admin_service_allowlist(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         evidence_for_cloud_run("other-service")
     assert exc.value.status_code == 403
+
+def test_readiness_fails_cleanly_when_database_is_unavailable(lab, monkeypatch):
+    from sqlalchemy.exc import OperationalError
+    from sqlalchemy.orm import Session
+
+    def unavailable(*args, **kwargs):
+        raise OperationalError("SELECT 1", {}, RuntimeError("offline"))
+
+    client, _auth = lab
+    assert client.get("/readyz").status_code == 200
+    monkeypatch.setattr(Session, "execute", unavailable)
+    assert client.get("/readyz").status_code == 503
+    assert client.get("/healthz").status_code == 200
