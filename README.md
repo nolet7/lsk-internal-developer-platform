@@ -1,5 +1,13 @@
 # LSK Internal Developer Platform
 
+## Release evidence
+
+Review the [runtime source](https://github.com/nolet7/lsk-internal-developer-platform/tree/main) and [validation entry point](https://github.com/nolet7/lsk-internal-developer-platform/blob/main/.github/workflows/ci.yml).
+
+Eighteen local tests passed with SQLite. The PostgreSQL integration test was skipped locally. CI defines PostgreSQL migration and Terraform validation jobs.
+
+Capture PostgreSQL migration and restore evidence, verify approval separation against a trusted identity provider, and exercise the reviewed GitOps plan handoff end to end.
+
 **Independent, fictional corporate IT lab built for Senior AI Platform Engineer interviews.** This is not evidence of an LSK or LSK production deployment.
 
 [![CI](https://github.com/nolet7/lsk-internal-developer-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/nolet7/lsk-internal-developer-platform/actions/workflows/ci.yml)
